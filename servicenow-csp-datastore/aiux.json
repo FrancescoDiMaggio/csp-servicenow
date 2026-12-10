@@ -1,0 +1,14 @@
+{
+  "name": "ServiceNow CSP DataStore",
+  "projectId": "x_snc_csp_store_servicenow_csp_datastore",
+  "basename": "servicenow-csp-datastore",
+  "srcDir": "src/lux",
+  "landing": "/home",
+  "createAnalyticsApp": true,
+  "development": {
+    "token": ""
+  },
+  "build": {
+    "exclude": ["**/*.test.js", "**/test/**"]
+  }
+}

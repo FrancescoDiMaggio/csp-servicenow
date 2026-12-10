@@ -1,0 +1,15 @@
+{
+  "scope": "x_snc_csp_store",
+  "scopeId": "767958c18a944acd967cabf6ae1d0b40",
+  "name": "ServiceNow CSP DataStore",
+  "metadataDir": "src/plugin-xmls",
+  "appOutputDir": "dist-metadata/app",
+  "packageSourceCodeOnInstance": true,
+  "staticContent": {
+    "assets": {
+      "./public/**": {
+        "publicPath": "[$config.aiux.basename]/public"
+      }
+    }
+  }
+}
