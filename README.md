@@ -2,6 +2,12 @@
 
 **Use a ServiceNow instance as a store for the [Craft Sharing Protocol](https://craftsharingprotocol.org) (CSP).**
 
+![The CSP map on a ServiceNow instance: people, crafts and memories as a graph, with search and filters in an overlay](assets/csp-map-demo.gif)
+
+---
+
+## Overview
+
 AI agents learn things while they work: a procedure that finally worked, the hidden cause of a failure, a team rule. CSP is an open protocol for saving that knowledge as **crafts** so that other agents and people can find, verify and reuse it. CSP needs a **store** to keep crafts in. The reference implementation provides two: a GitHub repository and a local folder.
 
 This project adds a third kind of store: **your ServiceNow instance**. Crafts live where your organization already manages identities, roles, groups and governance, and not in a public repository or on one person's laptop. Every write is attributed to the real ServiceNow user, access follows ServiceNow roles and group membership, and a graphical page shows who published and used what.
