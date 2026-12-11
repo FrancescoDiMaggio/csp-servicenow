@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">CSP on ServiceNow: architecture</title>
+  <desc id="desc">On the user's machine, an AI agent or the csp CLI talks JSON-RPC 2.0 over stdio to csp-backend-servicenow, which is configured by servers.yml, config.toml and a keychain or environment secret. The backend calls the x_snc_csp_store app on one or more ServiceNow instances over HTTPS with the user's own credentials. The app exposes a Scripted REST API, checks digests, commits atomically with compare-and-swap, enforces per-store access, and serves the CSP map page.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #57606a; stroke-width: 1.5; }
+      .app { fill: #ffffff; stroke: #1a7f64; stroke-width: 2; }
+      .chip { fill: #ffffff; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .wire { stroke: #57606a; stroke-width: 1.8; fill: none; }
+      .wire-https { stroke: #1a7f64; stroke-width: 2.4; fill: none; }
+      .thin { stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+      .head { fill: #57606a; }
+      .head-https { fill: #1a7f64; }
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+      .panel-title { font-size: 15px; font-weight: 600; fill: #57606a; letter-spacing: 0.02em; }
+      .title { font-size: 16px; font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sub { font-size: 13px; fill: #57606a; }
+      .item { font-size: 13px; }
+      .label { font-size: 12.5px; fill: #57606a; }
+      .label-https { font-size: 13px; font-weight: 600; fill: #1a7f64; }
+      .chip-text { font-size: 12px; fill: #57606a; }
+      @media (prefers-color-scheme: dark) {
+        .bg { fill: #0d1117; }
+        .panel { fill: #161b22; stroke: #30363d; }
+        .box { fill: #0d1117; stroke: #8b949e; }
+        .app { fill: #0d1117; stroke: #3fb68b; }
+        .chip { fill: #0d1117; stroke: #6e7681; }
+        .wire { stroke: #8b949e; }
+        .wire-https { stroke: #3fb68b; }
+        .thin { stroke: #6e7681; }
+        .head { fill: #8b949e; }
+        .head-https { fill: #3fb68b; }
+        text { fill: #e6edf3; }
+        .panel-title, .sub, .label, .chip-text { fill: #8b949e; }
+        .label-https { fill: #3fb68b; }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="arrow-https" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head-https" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="470" rx="12"/>
+
+  <!-- Left panel: the user's machine -->
+  <rect class="panel" x="20" y="20" width="380" height="430" rx="12"/>
+  <text class="panel-title" x="40" y="50">USER'S OR AGENT'S MACHINE</text>
+
+  <rect class="box" x="50" y="72" width="320" height="64" rx="8"/>
+  <text class="title" x="210" y="100" text-anchor="middle">AI agent or csp CLI</text>
+  <text class="sub" x="210" y="121" text-anchor="middle">CSP client</text>
+
+  <path class="wire" d="M210,136 L210,206" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="label" x="222" y="168">JSON-RPC 2.0 over stdio</text>
+  <text class="label" x="222" y="185">(the only CSP transport)</text>
+
+  <rect class="box" x="50" y="208" width="320" height="92" rx="8"/>
+  <text class="title mono" x="210" y="236" text-anchor="middle">csp-backend-servicenow</text>
+  <text class="sub" x="210" y="258" text-anchor="middle">Python · official csp_sdk</text>
+  <text class="sub" x="210" y="278" text-anchor="middle">picks the instance from the StoreUri host</text>
+
+  <path class="thin" d="M105,352 L105,300"/>
+  <path class="thin" d="M210,352 L210,300"/>
+  <path class="thin" d="M315,352 L315,300"/>
+  <rect class="chip" x="56" y="352" width="98" height="34" rx="6"/>
+  <text class="chip-text mono" x="105" y="374" text-anchor="middle">servers.yml</text>
+  <rect class="chip" x="161" y="352" width="98" height="34" rx="6"/>
+  <text class="chip-text mono" x="210" y="374" text-anchor="middle">config.toml</text>
+  <rect class="chip" x="266" y="352" width="98" height="34" rx="6"/>
+  <text class="chip-text" x="315" y="374" text-anchor="middle">keychain / env</text>
+  <text class="label" x="210" y="414" text-anchor="middle">registration · instances · secret</text>
+
+  <!-- Right panel: ServiceNow -->
+  <rect class="panel" x="560" y="20" width="380" height="430" rx="12"/>
+  <text class="panel-title" x="580" y="50">SERVICENOW INSTANCE (ONE OR MORE)</text>
+
+  <rect class="app" x="590" y="72" width="320" height="248" rx="8"/>
+  <text class="title" x="610" y="100">App <tspan class="mono">x_snc_csp_store</tspan></text>
+  <text class="item" x="610" y="130">• Scripted REST API</text>
+  <text class="sub mono" x="624" y="149">/api/x_snc_csp_store/csp/v1</text>
+  <text class="item" x="610" y="177">• SHA-256 and size checks</text>
+  <text class="item" x="610" y="201">• Atomic commit, compare-and-swap</text>
+  <text class="item" x="610" y="225">• Per-store access: read · write · admin</text>
+  <text class="item" x="610" y="249">• Roles: reader &lt; writer &lt; admin</text>
+  <text class="item" x="610" y="273">• Tables: store, craft, index_ver,</text>
+  <text class="item" x="624" y="292">revision, asset, upload, usage</text>
+
+  <path class="wire" d="M750,320 L750,350"/>
+  <rect class="box" x="590" y="350" width="320" height="64" rx="8"/>
+  <text class="title" x="750" y="377" text-anchor="middle">CSP map (AIUX page)</text>
+  <text class="sub" x="750" y="398" text-anchor="middle">people, crafts and usage as a graph</text>
+  <!-- HTTPS link -->
+  <path class="wire-https" d="M372,254 L588,254" marker-end="url(#arrow-https)"/>
+  <text class="label-https" x="480" y="242" text-anchor="middle">HTTPS · REST/JSON</text>
+  <text class="label" x="480" y="276" text-anchor="middle">user's own credentials</text>
+
+</svg>

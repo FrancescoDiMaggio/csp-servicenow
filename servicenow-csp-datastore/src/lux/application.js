@@ -9,14 +9,9 @@ export default {
   setup(ctx) {
     const items = [
       {
-        icon: 'home',
-        title: i18n.getMessage('Home'),
-        action: {type: 'navigate', path: '/home'}
-      },
-      {
-        icon: 'list',
-        title: i18n.getMessage('Incidents'),
-        action: {type: 'navigate', path: '/incidents'}
+        icon: 'tree-flow',
+        title: i18n.getMessage('CSP map'),
+        action: {type: 'navigate', path: '/map'}
       }
     ];
 

@@ -3,7 +3,7 @@
   "projectId": "x_snc_csp_store_servicenow_csp_datastore",
   "basename": "servicenow-csp-datastore",
   "srcDir": "src/lux",
-  "landing": "/home",
+  "landing": "/map",
   "createAnalyticsApp": true,
   "development": {
     "token": ""
